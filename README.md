@@ -75,9 +75,10 @@ Heawood-style, without Kempe chains. Strong induction on the number of vertices:
    give `y` the colour of `x` (proper since `x` and `y` are not adjacent), and now the
    five neighbours of `v` use at most four colours, leaving one for `v`.
 
-The same method does not reach four colours: a degree-5 vertex can have neighbours
-that need four distinct colours after any single identification, which is why the
-four colour theorem needs unavoidable sets of reducible configurations.
+The same method does not reach four colours: after identifying one non-adjacent pair,
+the five neighbours of `v` can still use four different colours, so no colour is
+guaranteed to be free. The four colour theorem instead needs an unavoidable set of
+reducible configurations. That case is not formalised here.
 
 ## Relation to the four colour theorem
 
