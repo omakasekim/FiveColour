@@ -5,7 +5,8 @@ theorem. No `sorry`, no added axioms.
 
 ## What is proved
 
-File: `FiveColour.lean` (344 lines including comments).
+File: `FiveColour.lean` (347 lines including comments). It imports four Mathlib modules
+(finite sums over `Finset`, their order lemmas, group actions and `ring`), not all of Mathlib.
 
 A graph is a finite set of natural-number vertices with a symmetric, loopless
 adjacency relation (`FiveColour.Graph`). A minor is anything obtained by repeatedly
@@ -36,14 +37,16 @@ Also included:
   vertex deletion (greedy removal of a vertex of degree at most five).
 - `Graph.not_sparse_of_K5`: the complete graph on five vertices violates the bound.
 
-`lake env lean Check.lean` prints:
+`Check.lean` states, with `#guard_msgs`, the exact output of `#print axioms` for
+`five_colour`, `five_colour_of_edge_bound`, `five_colour_of_closed`, `six_colour`,
+`six_colour_of_closed`, `Graph.not_sparse_of_K5` and `Graph.handshake`; for each it is
 
 ```
 'FiveColour.five_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiveColour.five_colour_of_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiveColour.five_colour_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FiveColour.six_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+`lake env lean Check.lean` reports an error, and CI fails, if any of them depends on
+`sorryAx` or on any other axiom.
 
 These are Lean's three standard axioms; nothing else is assumed.
 
@@ -98,4 +101,9 @@ lake build
 lake env lean Check.lean
 ```
 
-With Mathlib already built, `lake build` takes about 20 seconds.
+With Mathlib already built, `lake build` takes about 20 seconds. It needs 876 build jobs
+(8,707 when the file imported all of Mathlib), and checking the file took 8 s of CPU
+time instead of 58 s.
+
+CI (`.github/workflows/lean.yml`) builds with the Mathlib cache through
+`leanprover/lean-action` and runs `Check.lean` on every push and pull request.

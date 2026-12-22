@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.Group.Action.Defs
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
 
 /-!
 # The five colour theorem: combinatorial core
@@ -164,7 +167,7 @@ lemma exists_free_colour {k : ℕ} (s : Finset (Fin k)) (hs : s.card < k) : ∃ 
   by_contra h
   push Not at h
   have := card_le_card (fun i (_ : i ∈ (univ : Finset (Fin k))) => h i)
-  simp at this
+  rw [card_univ, Fintype.card_fin] at this
   omega
 
 /-- Extend a colouring that is proper away from `v`, provided the neighbours of `v`
