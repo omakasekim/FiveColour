@@ -23,7 +23,9 @@ into `x`, colour the smaller graph, give `y` the colour of `x`, and colour `v` w
 colour its five neighbours leave free.
 
 Main results: `FiveColour.five_colour`, `FiveColour.five_colour_of_edge_bound`,
-`FiveColour.five_colour_of_closed`, `FiveColour.six_colour`.
+`FiveColour.five_colour_of_closed`, `FiveColour.six_colour`. That the hypothesis is neither
+empty nor automatic: `FiveColour.edge_bound_of_card_le_four`,
+`FiveColour.complete_five_not_edge_bound`, `FiveColour.complete_not_five_colourable`.
 -/
 
 open Classical Finset
@@ -343,5 +345,55 @@ theorem six_colour (G : Graph)
   six_colour_of_closed (fun H => IsMinor H G)
     (fun _ S hH hS => IsMinor.induce S hH hS)
     (fun H hH => h H hH) G (IsMinor.refl G)
+
+/-! ### The hypothesis is neither empty nor automatic
+
+`five_colour` would say nothing if no graph satisfied its hypothesis, and would be false
+if every graph did. The next results pin both ends down on concrete graphs. -/
+
+/-- The complete graph on the vertex set `S`. -/
+def Graph.complete (S : Finset ℕ) : Graph where
+  verts := S
+  adj p q := p ∈ S ∧ q ∈ S ∧ p ≠ q
+  symm h := ⟨h.2.1, h.1, h.2.2.symm⟩
+  loopless _ h := h.2.2 rfl
+  mem h := h.1
+
+/-- Taking a minor never adds vertices. -/
+lemma IsMinor.card_le {H G : Graph} (h : IsMinor H G) : H.verts.card ≤ G.verts.card := by
+  induction h with
+  | refl => exact le_rfl
+  | induce S _ hS ih => exact (card_le_card hS).trans ih
+  | contract a b _ _ ih => exact (card_le_card (erase_subset _ _)).trans ih
+
+/-- Every graph with at most four vertices satisfies the hypothesis of `five_colour`. -/
+theorem edge_bound_of_card_le_four {G : Graph} (h4 : G.verts.card ≤ 4) :
+    ∀ H, IsMinor H G → 3 ≤ H.verts.card →
+      ∑ v ∈ H.verts, H.deg v + 12 ≤ 6 * H.verts.card := by
+  intro H hH h3
+  have hle := hH.card_le.trans h4
+  have hsum : ∑ v ∈ H.verts, H.deg v ≤ ∑ _v ∈ H.verts, (H.verts.card - 1) :=
+    sum_le_sum fun v hv => deg_le hv
+  rw [sum_const, smul_eq_mul] at hsum
+  have h34 : H.verts.card = 3 ∨ H.verts.card = 4 := by omega
+  rcases h34 with e | e <;> rw [e] at hsum ⊢ <;> omega
+
+/-- The complete graph on five vertices does not satisfy the hypothesis of `five_colour`,
+although it is 5-colourable: the hypothesis is sufficient, not necessary. -/
+theorem complete_five_not_edge_bound {S : Finset ℕ} (h5 : S.card = 5) :
+    ¬ ∀ H, IsMinor H (Graph.complete S) → 3 ≤ H.verts.card →
+      ∑ v ∈ H.verts, H.deg v + 12 ≤ 6 * H.verts.card := fun h =>
+  not_sparse_of_K5 (G := Graph.complete S) h5 (fun _ hu _ hw hne => ⟨hu, hw, hne⟩)
+    (h _ (IsMinor.refl _))
+
+/-- A complete graph on more than five vertices has no proper 5-colouring, so the
+conclusion of `five_colour` really fails for some graphs. -/
+theorem complete_not_five_colourable {S : Finset ℕ} (h6 : 5 < S.card) :
+    ¬ ∃ c : ℕ → Fin 5, ∀ u v, (Graph.complete S).adj u v → c u ≠ c v := by
+  rintro ⟨c, hc⟩
+  obtain ⟨u, hu, v, hv, hne, e⟩ := exists_ne_map_eq_of_card_lt_of_maps_to
+    (t := (univ : Finset (Fin 5))) (by rw [card_univ, Fintype.card_fin]; exact h6)
+    (fun a (_ : a ∈ S) => mem_univ (c a))
+  exact hc u v ⟨hu, hv, hne⟩ e
 
 end FiveColour

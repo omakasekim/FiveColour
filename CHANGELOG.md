@@ -2,6 +2,17 @@
 
 Versions: a fix increments `0.0.X`; new results, tooling or build-time work increment `0.X.0`.
 
+## [Unreleased]
+
+- New theorems showing that the hypothesis of `five_colour` is neither empty nor automatic:
+  `edge_bound_of_card_le_four` (every graph with at most four vertices satisfies it),
+  `complete_five_not_edge_bound` (the complete graph on five vertices does not) and
+  `complete_not_five_colourable` (the conclusion fails for complete graphs on more than five
+  vertices). Supporting definitions: `Graph.complete`, `IsMinor.card_le`.
+- `Check.lean` also covers these three and `Graph.sparse_iff_edges`.
+- README: the class covered by the theorem is larger than the planar graphs (`K3,3`, by hand);
+  it said "may be larger".
+
 ## [0.2.0] - 2026-12-22
 
 - `FiveColour.lean` imports four Mathlib modules instead of all of Mathlib: `lake build` needs 876

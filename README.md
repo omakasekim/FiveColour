@@ -5,7 +5,7 @@ theorem. No `sorry`, no added axioms.
 
 ## What is proved
 
-File: `FiveColour.lean` (347 lines including comments). It imports four Mathlib modules
+File: `FiveColour.lean` (399 lines including comments). It imports four Mathlib modules
 (finite sums over `Finset`, their order lemmas, group actions and `ring`), not all of Mathlib.
 
 A graph is a finite set of natural-number vertices with a symmetric, loopless
@@ -37,9 +37,19 @@ Also included:
   vertex deletion (greedy removal of a vertex of degree at most five).
 - `Graph.not_sparse_of_K5`: the complete graph on five vertices violates the bound.
 
+The hypothesis is neither empty nor automatic, which is also proved in Lean:
+
+- `edge_bound_of_card_le_four`: every graph with at most four vertices satisfies it, the
+  complete graph on four vertices included (there the bound is an equality).
+- `complete_five_not_edge_bound`: the complete graph on five vertices does not. It is
+  5-colourable all the same, so the hypothesis is sufficient and not necessary.
+- `complete_not_five_colourable`: a complete graph on more than five vertices has no proper
+  5-colouring, so the conclusion is a real restriction.
+
 `Check.lean` states, with `#guard_msgs`, the exact output of `#print axioms` for
 `five_colour`, `five_colour_of_edge_bound`, `five_colour_of_closed`, `six_colour`,
-`six_colour_of_closed`, `Graph.not_sparse_of_K5` and `Graph.handshake`; for each it is
+`six_colour_of_closed`, `Graph.not_sparse_of_K5`, `Graph.handshake`, `Graph.sparse_iff_edges`
+and the three theorems above; for each it is
 
 ```
 'FiveColour.five_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,7 +72,11 @@ this file you need two standard facts that are not proved here:
    a plane drawing).
 
 Together they say every planar graph satisfies the hypothesis of `five_colour`. The
-class of graphs covered by the theorem contains all planar graphs and may be larger.
+class of graphs covered by the theorem contains all planar graphs and is larger: the
+complete bipartite graph `K3,3` is not planar but satisfies the bound (9 edges, at most 12
+allowed; contracting an edge leaves 5 vertices and 8 edges, at most 9 allowed; every other
+minor has fewer edges on 5 vertices or at most four vertices). That example is worked by
+hand here, not in Lean.
 
 ## How the proof works
 
@@ -101,7 +115,7 @@ lake build
 lake env lean Check.lean
 ```
 
-With Mathlib already built, `lake build` takes about 20 seconds. It needs 876 build jobs
+Measured for version 0.2.0 with Mathlib already built: `lake build` takes about 20 seconds. It needs 876 build jobs
 (8,707 when the file imported all of Mathlib), and checking the file took 8 s of CPU
 time instead of 58 s.
 

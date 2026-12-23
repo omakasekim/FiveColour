@@ -45,3 +45,27 @@ info: 'FiveColour.Graph.handshake' depends on axioms: [propext, Classical.choice
 -/
 #guard_msgs in
 #print axioms FiveColour.Graph.handshake
+
+/--
+info: 'FiveColour.Graph.sparse_iff_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FiveColour.Graph.sparse_iff_edges
+
+/--
+info: 'FiveColour.edge_bound_of_card_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FiveColour.edge_bound_of_card_le_four
+
+/--
+info: 'FiveColour.complete_five_not_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FiveColour.complete_five_not_edge_bound
+
+/--
+info: 'FiveColour.complete_not_five_colourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms FiveColour.complete_not_five_colourable
