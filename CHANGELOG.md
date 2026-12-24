@@ -2,7 +2,7 @@
 
 Versions: a fix increments `0.0.X`; new results, tooling or build-time work increment `0.X.0`.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-24
 
 - New theorems showing that the hypothesis of `five_colour` is neither empty nor automatic:
   `edge_bound_of_card_le_four` (every graph with at most four vertices satisfies it),
